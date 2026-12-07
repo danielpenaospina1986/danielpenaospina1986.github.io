@@ -1176,6 +1176,41 @@
         "megacentro_4.jpg",
         "megacentro_2.jpg"
       ]
+    },
+    {
+      "id": "yongding",
+      "hier": 1,
+      "use": "civic",
+      "title": "Borrowed Mountains — Yong Ding Chang'an Pavilion",
+      "title_es": "Borrowed Mountains — Pabellón Yong Ding Chang'an",
+      "use_label": "Pavilion & landscape",
+      "use_label_es": "Pabellón y paisaje",
+      "location": "Beijing, China",
+      "location_es": "Pekín, China",
+      "badge": "International competition",
+      "badge_es": "Concurso internacional",
+      "role": "UIA international open competition — design proposal",
+      "role_es": "Concurso internacional abierto UIA — propuesta de diseño",
+      "duration": "2 weeks",
+      "duration_es": "2 semanas",
+      "tools": "Revit · Dynamo · AI-assisted visualization",
+      "tools_es": "Revit · Dynamo · visualización asistida por IA",
+      "team": "Daniel Peña Ospina (dapo.arq)",
+      "desc": "Proposal for the UIA international competition for a 200 m² pavilion on the Yongding River dike, in Beijing's Shougang district, together with a 42,000 m² landscape strip. Like a Chinese garden that borrows its scenery, the pavilion borrows the outline of the Western Hills and turns it into a woven bamboo roof that rises and falls with the mountains behind it. Under it, a forest of bamboo columns and three glass wagons chain nine spaces from the most public to the most intimate — services, gallery and contemplation room, and a lounge open to the river and the sunset — while a stepped theatre descends the slope to the floodplain. Where the roof dips, two oculi, negatives of Shougang's old chimneys, bring sky and rain into water mirrors. The pavilion is single-level, under 4 m high and fully demountable, and operates around the clock.",
+      "desc_es": "Propuesta para el concurso internacional de la UIA de un pabellón de 200 m² sobre el dique del río Yongding, en el distrito de Shougang en Pekín, junto con una franja de paisaje de 42.000 m². Como el jardín chino que toma prestado el paisaje, el pabellón toma prestada la silueta de las Colinas Occidentales y la convierte en una cubierta de bambú tejido que sube y baja con las montañas detrás. Bajo ella, un bosque de columnas de bambú y tres vagones de vidrio encadenan nueve espacios del más público al más íntimo — servicios, galería y sala de contemplación, y un salón abierto al río y al atardecer —, mientras un teatro en gradas baja por el talud hasta la llanura del río. Donde la cubierta se hunde, dos óculos, negativos de las chimeneas de Shougang, llevan el cielo y la lluvia a dos espejos de agua. Es de un solo nivel, de menos de 4 m de altura y totalmente desmontable, y funciona las 24 horas.",
+      "cover": "yongding_1.jpg",
+      "imgs": [
+        "yongding_1.jpg",
+        "yongding_2.jpg",
+        "yongding_3.jpg",
+        "yongding_4.jpg",
+        "yongding_axo.jpg",
+        "yongding_plan.jpg",
+        "yongding_section.jpg",
+        "yongding_elevation.jpg",
+        "yongding_landscape.jpg",
+        "yongding_board.jpg"
+      ]
     }
   ]
 }
