@@ -277,7 +277,7 @@ const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').rep
 const T=(o,k)=>(LANG==='es'&&o[k+'_es'])?o[k+'_es']:(o[k]||'');
 const useLabel=id=>{const u=DATA.uses.find(x=>x.id===id);return u?(LANG==='es'?u.es:u.en):(id||'')};
 const subOf=p=>{const l=T(p,'use_label')||useLabel(p.use);const loc=T(p,'location');return loc?(l?l+' · '+loc:loc):l};
-const factsOf=p=>{const f=[];const r=T(p,'role');if(r)f.push(r);const d=T(p,'duration');if(d)f.push(DUR_LABEL+d);if(p.tools)f.push(p.tools);const t=T(p,'team');if(t)f.push(TEAM_LABEL+t);return f};
+const factsOf=p=>{const f=[];const r=T(p,'role');if(r)f.push(r);const d=T(p,'duration');if(d)f.push(DUR_LABEL+d);const tl=T(p,'tools');if(tl)f.push(tl);const t=T(p,'team');if(t)f.push(TEAM_LABEL+t);return f};
 const sorted=()=>[...DATA.projects].sort((a,b)=>(a.hier||3)-(b.hier||3));
 function tileHTML(p){
   const badge=T(p,'badge');
