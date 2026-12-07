@@ -130,12 +130,47 @@ main{padding-top:var(--nav-h)}
 .gfoot a{color:var(--ink-2);font-size:12px}
 .lb{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:26px;background:rgba(6,9,7,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .lb.open{display:flex}
-.lb-card{max-width:1000px;width:100%;max-height:92vh;overflow:auto;padding:30px 32px;border-radius:26px;background:rgba(21,26,22,.97);border:1px solid var(--stroke);box-shadow:var(--shadow)}
+.lb-card{--px:32px;max-width:1000px;width:100%;max-height:92vh;overflow-y:auto;overflow-x:hidden;padding:30px var(--px);border-radius:26px;background:rgba(21,26,22,.97);border:1px solid var(--stroke);box-shadow:var(--shadow)}
 .lb-card h3{font-size:26px;font-weight:700;letter-spacing:-.024em}
 .lb-card .sub{color:var(--ink-3);font-weight:550;font-size:15px;margin:2px 0 12px}
 .lb-card p{font-size:15.5px;color:var(--ink-2);margin-bottom:14px}
-.lb-imgs{display:flex;flex-direction:column;gap:14px}
-.lb-imgs img{border-radius:16px;width:100%}
+/* Fan gallery (project modal) */
+.fan{margin:4px calc(-1*var(--px)) 0;padding:0 6px}
+.fan-stage{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.fan-card{position:absolute;left:50%;top:0;padding:0;margin:0;border:1px solid rgba(255,255,255,.16);border-radius:18px;overflow:hidden;cursor:zoom-in;background:#0d110e;
+  box-shadow:0 14px 34px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.35);will-change:transform;transform-origin:50% 50%;transition:border-color .25s,box-shadow .3s}
+.fan-card img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none;opacity:0;transition:opacity .45s}
+.fan-card img.ld{opacity:1}
+.fan-card.is-focus{box-shadow:0 28px 60px rgba(0,0,0,.62),0 4px 12px rgba(0,0,0,.35)}
+.fan-card.is-active{border-color:rgba(82,200,161,.8)}
+.fan-card:focus-visible{outline:3px solid var(--jade);outline-offset:3px}
+.fan-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:2px}
+.fan-nav[hidden]{display:none}
+.fan-btn{width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);transition:background .2s,transform .2s,border-color .2s}
+.fan-btn:hover{background:rgba(255,255,255,.13);border-color:rgba(61,190,149,.55);transform:translateY(-1px)}
+.fan-btn svg,.lbv-btn svg{width:19px;height:19px;stroke:currentColor;fill:none}
+.fan-count{min-width:58px;text-align:center;font-size:13.5px;font-weight:650;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.fan-hint{text-align:center;font-size:12px;color:var(--ink-3);margin-top:10px}
+/* Full-size image viewer */
+.lbv{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;background:rgba(5,7,6,.93);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transition:opacity .28s;touch-action:pan-y}
+.lbv.open{display:flex}
+.lbv.in{opacity:1}
+.lbv img{max-width:min(90vw,1600px);max-height:82vh;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6);transition:opacity .3s ease,transform .45s cubic-bezier(.2,.9,.25,1.12);user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+.lbv-btn{position:absolute;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;transition:background .2s}
+.lbv-btn:hover{background:rgba(255,255,255,.16)}
+.lbv-btn[hidden]{display:none}
+.lbv-prev,.lbv-next{top:50%;width:48px;height:48px;margin-top:-24px}
+.lbv-prev{left:18px}
+.lbv-next{right:18px}
+.lbv-close{top:16px;right:18px;padding:8px 16px;font:inherit;font-size:14px;font-weight:600}
+.lbv-count{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:650;color:var(--ink-2);background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.12);padding:5px 14px;border-radius:999px;font-variant-numeric:tabular-nums}
+@media (max-width:760px){
+  .lb{padding:10px}
+  .lb-card{--px:18px;padding:22px var(--px);max-height:96vh}
+  .lbv-prev,.lbv-next{width:40px;height:40px;margin-top:-20px}
+  .lbv-prev{left:8px}
+  .lbv-next{right:8px}
+}
 .lb-close{position:sticky;top:0;float:right;cursor:pointer;font-size:14px;font-weight:600;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 16px;color:var(--ink)}
 .lb-facts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
 .chip{display:inline-flex;align-items:center;gap:7px}
@@ -252,6 +287,7 @@ main{padding-top:var(--nav-h)}
 </div></footer>
 <div class="cvsel" id="cvsel" role="dialog" aria-modal="true" aria-label="Download CV"><div class="cvsel-card" id="cvselCard"></div></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true"><div class="lb-card" id="lbCard"></div></div>
+<div class="lbv" id="lbv" role="dialog" aria-modal="true"><button type="button" class="lbv-btn lbv-close" id="lbvClose"></button><button type="button" class="lbv-btn lbv-prev" id="lbvPrev"></button><img id="lbvImg" alt=""><button type="button" class="lbv-btn lbv-next" id="lbvNext"></button><div class="lbv-count" id="lbvCount" aria-live="polite"></div></div>
 <script>
 const LANG='en';const VIEW_LABEL="View drawings & renders";const CLOSE_LABEL="✕ Close";const ALL_LABEL="All";const DUR_LABEL="Duration: ";const TEAM_LABEL="Team: ";
 const PAGE=10;
@@ -314,16 +350,203 @@ function render(){
 }
 moreBtn.addEventListener('click',()=>{shown+=PAGE;render();});
 const lb=document.getElementById('lb'),lbCard=document.getElementById('lbCard');
+/* ---- Fan gallery: vanilla re-creation of the reactdrops "Fan Gallery" motion (settings below) ---- */
+const FAN={cardWidth:334,aspectRatio:0.8,spacing:0.69,minSpacing:0.4,curve:0.14,tilt:14.5,lift:42,spread:0.2,
+  stackFrom:'left',speed:0.7,stagger:0.09,bounce:0.35,hoverSpeed:0.28,radius:18,viewportStart:75};
+const FAN_TXT=LANG==='es'
+  ?{hover:'Pasa el cursor para recorrer · clic para ampliar',touch:'Desliza o toca para recorrer · toca de nuevo para ampliar',one:'Clic para ampliar',oneT:'Toca para ampliar',prev:'Imagen anterior',next:'Imagen siguiente',img:'Imagen',of:'de',viewer:'Visor de imágenes'}
+  :{hover:'Hover to browse · click to enlarge',touch:'Swipe or tap to browse · tap again to enlarge',one:'Click to enlarge',oneT:'Tap to enlarge',prev:'Previous image',next:'Next image',img:'Image',of:'of',viewer:'Image viewer'};
+const CHEV_L='<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>';
+const CHEV_R='<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CAN_HOVER=matchMedia('(hover: hover) and (pointer: fine)').matches;
+const springOf=(T,b)=>{const w=2*Math.PI/T;return{k:w*w,c:2*(1-b)*w};};
+const SP_IN=springOf(FAN.speed,FAN.bounce),SP_FOCUS=springOf(FAN.hoverSpeed,FAN.bounce);
+let fan=null;
+function fanPoses(n,f,W,H,sp,lim){
+  if(lim==null)lim=Infinity;
+  const mid=(n-1)/2,out=[];
+  for(let i=0;i<n;i++){const u=n>1?(i-mid)/mid:0;out.push({x:(i-mid)*sp*W,y:FAN.curve*H*u*u,r:FAN.tilt*u});}
+  if(f==null)return out;
+  const base=out.map(p=>({...p})),D=W*(1+FAN.spread),g=W*.1,nl=f,nr=n-1-f;
+  out[f].y=base[f].y-FAN.lift;out[f].r=0;
+  if(nl>0){let xa=Math.max(base[f].x-D,-lim+(nl-1)*g);xa=Math.min(xa,base[f-1].x);const x0=Math.min(base[0].x,xa-(nl-1)*g);
+    for(let j=0;j<f;j++){const t=nl>1?j/(nl-1):1;out[j].x=Math.min(base[j].x,x0+(xa-x0)*t);}}
+  if(nr>0){let xb=Math.min(base[f].x+D,lim-(nr-1)*g);xb=Math.max(xb,base[f+1].x);const xn=Math.max(base[n-1].x,xb+(nr-1)*g);
+    for(let j=f+1;j<n;j++){const t=nr>1?(j-f-1)/(nr-1):0;out[j].x=Math.max(base[j].x,xb+(xn-xb)*t);}}
+  return out;
+}
+function fanBounds(n,W,H,sp,lim){
+  let l=Infinity,r=-Infinity,t=Infinity,b=-Infinity;
+  for(let f=-1;f<n;f++)fanPoses(n,f<0?null:f,W,H,sp,lim).forEach(p=>{
+    const a=Math.abs(p.r)*Math.PI/180,hw=(W*Math.cos(a)+H*Math.sin(a))/2,hh=(H*Math.cos(a)+W*Math.sin(a))/2;
+    l=Math.min(l,p.x-hw);r=Math.max(r,p.x+hw);t=Math.min(t,p.y-hh);b=Math.max(b,p.y+hh);});
+  return{w:r-l,top:t,bot:b};
+}
+function fanLayout(){
+  const F=fan,n=F.n,A=FAN.aspectRatio,a=FAN.tilt*Math.PI/180,pad=14;
+  const avail=Math.max(160,F.stage.clientWidth-12);
+  const span=w=>w*(n>1?Math.cos(a)+Math.sin(a)/A:1);
+  const fanW=(w,s)=>(n-1)*s*w+span(w);
+  /* height budget: keep the whole modal on screen when the description allows it */
+  const maxCard=parseFloat(getComputedStyle(lbCard).maxHeight)||innerHeight*.92;
+  const head=F.stage.getBoundingClientRect().top-lbCard.getBoundingClientRect().top+lbCard.scrollTop;
+  const fixed=FAN.lift+pad*2,stageH=w=>{const B=fanBounds(n,w,w/A,FAN.spacing);return B.bot-B.top+pad*2;};
+  let Wh=FAN.cardWidth*Math.max(0,(maxCard-head-112-fixed)/(stageH(FAN.cardWidth)-fixed));
+  Wh=Math.max(Wh,innerHeight*.3*A);
+  let W=Math.min(FAN.cardWidth,Wh),sp=n>1?FAN.spacing:0;
+  /* width: tighten spacing first, then shrink the cards */
+  const minSp=avail<640?.16:FAN.minSpacing;
+  while(n>1&&sp>minSp&&fanW(W,sp)>avail)sp=Math.max(minSp,Math.round((sp-.01)*100)/100);
+  if(fanW(W,sp)>avail)W*=avail/fanW(W,sp);
+  const H=W/A,lim=Math.max((n-1)/2*sp*W,avail/2-span(W)/2),B=fanBounds(n,W,H,sp,lim),top=pad-B.top-H/2;
+  F.W=W;F.H=H;F.sp=sp;F.lim=lim;F.stage.style.height=(B.bot-B.top+pad*2).toFixed(1)+'px';
+  F.cards.forEach(c=>{const s=c.el.style;s.width=W+'px';s.height=H+'px';s.marginLeft=(-W/2)+'px';s.top=top+'px';s.borderRadius=FAN.radius+'px';});
+}
+function fanFocus(){return fan.hover!=null?fan.hover:(fan.introDone?fan.active:null);}
+function fanTargets(spring){
+  const F=fan,f=fanFocus(),P=fanPoses(F.n,f,F.W,F.H,F.sp,F.lim),now=performance.now();
+  F.cards.forEach((c,i)=>{
+    c.tx=P[i].x;c.ty=P[i].y;c.tr=P[i].r;
+    if(spring&&now>=c.t0){c.k=spring.k;c.c=spring.c;}
+    c.el.style.zIndex=f===i?F.n+5:(FAN.stackFrom==='left'?F.n-i:i+1);
+    c.el.classList.toggle('is-focus',f===i);c.el.classList.toggle('is-active',i===F.active&&F.n>1);
+  });
+  if(!F.raf){F.last=performance.now();F.raf=requestAnimationFrame(fanTick);}
+}
+function fanTick(now){
+  const F=fan;if(!F)return;
+  const dt=Math.min(.05,Math.max(0,(now-F.last)/1000));F.last=now;let moving=false;
+  F.cards.forEach(c=>{
+    if(now<c.t0){if(c.t0!==Infinity)moving=true;return;}
+    if(REDUCED){c.x=c.tx;c.y=c.ty;c.r=c.tr;c.vx=c.vy=c.vr=0;}
+    else{for(let s=dt;s>1e-6;){const h=Math.min(1/240,s);s-=h;
+      c.vx+=(-c.k*(c.x-c.tx)-c.c*c.vx)*h;c.x+=c.vx*h;
+      c.vy+=(-c.k*(c.y-c.ty)-c.c*c.vy)*h;c.y+=c.vy*h;
+      c.vr+=(-c.k*(c.r-c.tr)-c.c*c.vr)*h;c.r+=c.vr*h;}}
+    if(Math.abs(c.x-c.tx)+Math.abs(c.y-c.ty)+Math.abs(c.r-c.tr)>.04||Math.abs(c.vx)+Math.abs(c.vy)+Math.abs(c.vr)>.04)moving=true;
+    else{c.x=c.tx;c.y=c.ty;c.r=c.tr;c.vx=c.vy=c.vr=0;}
+    c.el.style.transform=`translate3d(${c.x.toFixed(2)}px,${c.y.toFixed(2)}px,0) rotate(${c.r.toFixed(3)}deg)`;
+  });
+  F.raf=moving?requestAnimationFrame(fanTick):0;
+}
+function fanCount(){const el=document.getElementById('fanCount');if(el&&fan)el.textContent=(fan.active+1)+' / '+fan.n;}
+function fanSet(i){if(!fan)return;fanPlay();fan.active=(i%fan.n+fan.n)%fan.n;fan.hover=null;fan.introDone=true;clearTimeout(fan.timer);fanTargets(SP_FOCUS);fanCount();}
+function fanStep(d){if(fan)fanSet(fan.active+d);}
+function fanDestroy(){if(!fan)return;cancelAnimationFrame(fan.raf);clearTimeout(fan.timer);if(fan.io)fan.io.disconnect();fan=null;}
+function fanPlay(){
+  const F=fan;if(!F||F.played)return;F.played=true;if(F.io){F.io.disconnect();F.io=null;}
+  const now=performance.now(),lead=60;
+  F.cards.forEach((c,i)=>{const ord=FAN.stackFrom==='left'?i:F.n-1-i;c.t0=REDUCED?now:now+lead+ord*FAN.stagger*1000;});
+  F.timer=setTimeout(()=>{if(fan!==F)return;F.introDone=true;fanTargets(SP_FOCUS);},REDUCED?0:lead+(F.n-1)*FAN.stagger*1000+FAN.speed*700);
+  fanTargets(null);
+}
+function fanInit(imgs,title){
+  const stage=document.getElementById('fanStage'),n=imgs.length;
+  fan={n,imgs,title,stage,active:0,hover:null,introDone:false,played:false,io:null,cards:[],raf:0,last:0,timer:0,W:0,H:0,sp:FAN.spacing,lim:Infinity,ptype:'mouse',sx:0,sy:0,swiped:false};
+  imgs.forEach((src,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='fan-card';b.dataset.i=i;
+    b.setAttribute('aria-label',`${FAN_TXT.img} ${i+1} ${FAN_TXT.of} ${n} — ${title}`);
+    const im=document.createElement('img');im.alt='';im.draggable=false;im.decoding='async';
+    im.addEventListener('load',()=>im.classList.add('ld'));im.src=src;if(im.complete&&im.naturalWidth)im.classList.add('ld');
+    b.appendChild(im);stage.appendChild(b);
+    b.addEventListener('focus',()=>{if(b.matches(':focus-visible'))fanSet(i);});
+    fan.cards.push({el:b,x:0,y:0,r:0,vx:0,vy:0,vr:0,tx:0,ty:0,tr:0,k:SP_IN.k,c:SP_IN.c,t0:Infinity});
+  });
+  fanLayout();
+  fan.cards.forEach(c=>{c.el.style.transform='translate3d(0,0,0)';});
+  fanTargets(null);
+  /* playback "in viewport": the stack opens once it crosses viewportStart% of the modal */
+  if('IntersectionObserver' in window&&!REDUCED){
+    fan.io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting))fanPlay();},{root:lbCard,rootMargin:`0px 0px -${100-FAN.viewportStart}% 0px`,threshold:0});
+    fan.io.observe(stage);
+  }else fanPlay();
+  const F=fan;
+  stage.addEventListener('pointerdown',e=>{F.ptype=e.pointerType;F.sx=e.clientX;F.sy=e.clientY;F.swiped=false;});
+  stage.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse'||!CAN_HOVER||fan!==F)return;
+    if(!F.played)fanPlay();
+    const r=stage.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,mid=(F.n-1)/2,step=F.sp*F.W;
+    let i=null;if(Math.abs(x)<=mid*step+F.W/2)i=F.n>1?Math.max(0,Math.min(F.n-1,Math.round(x/step+mid))):0;
+    if(i!==F.hover){F.hover=i;fanTargets(SP_FOCUS);}
+  });
+  stage.addEventListener('pointerleave',()=>{if(fan===F&&F.hover!=null){F.hover=null;fanTargets(SP_FOCUS);}});
+  stage.addEventListener('pointerup',e=>{
+    if(e.pointerType==='mouse')return;
+    const dx=e.clientX-F.sx,dy=e.clientY-F.sy;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2){F.swiped=true;fanStep(dx<0?1:-1);}
+  });
+  stage.addEventListener('click',e=>{
+    if(F.swiped){F.swiped=false;return;}
+    const el=e.target.closest('.fan-card');if(!el||fan!==F)return;
+    let i=+el.dataset.i;const kbd=e.detail===0;
+    if(!kbd&&F.ptype==='mouse'&&F.hover!=null)i=F.hover;
+    if(kbd||F.ptype==='mouse'||i===F.active||F.n===1){fanSet(i);openViewer(i);}else fanSet(i);
+  });
+  const pv=document.getElementById('fanPrev'),nx=document.getElementById('fanNext');
+  if(pv)pv.addEventListener('click',()=>fanStep(-1));
+  if(nx)nx.addEventListener('click',()=>fanStep(1));
+  fanCount();
+}
+/* ---- Full-size viewer ---- */
+const lbv=document.getElementById('lbv'),lbvImg=document.getElementById('lbvImg'),lbvCount=document.getElementById('lbvCount');
+const lbvClose=document.getElementById('lbvClose'),lbvPrev=document.getElementById('lbvPrev'),lbvNext=document.getElementById('lbvNext');
+lbvClose.textContent=CLOSE_LABEL;lbvPrev.innerHTML=CHEV_L;lbvNext.innerHTML=CHEV_R;
+lbvPrev.setAttribute('aria-label',FAN_TXT.prev);lbvNext.setAttribute('aria-label',FAN_TXT.next);lbv.setAttribute('aria-label',FAN_TXT.viewer);
+let vIdx=0,vsx=0,vsy=0,vSwiped=false;
+function vShow(dir){
+  if(!fan)return;
+  const im=lbvImg;im.style.transition='none';im.style.opacity='0';
+  im.style.transform=dir?`translateX(${dir*48}px)`:'scale(.94)';
+  im.alt=`${fan.title} — ${FAN_TXT.img} ${vIdx+1}`;im.src=fan.imgs[vIdx];
+  lbvCount.textContent=(vIdx+1)+' / '+fan.n;
+  const go=()=>{void im.offsetWidth;im.style.transition='';im.style.opacity='1';im.style.transform='none';};
+  if(im.complete&&im.naturalWidth)requestAnimationFrame(go);else im.onload=()=>{im.onload=null;requestAnimationFrame(go);};
+}
+function openViewer(i){
+  if(!fan)return;vIdx=i;const multi=fan.n>1;
+  lbvPrev.hidden=!multi;lbvNext.hidden=!multi;lbvCount.hidden=!multi;
+  lbv.classList.add('open');vShow(0);requestAnimationFrame(()=>lbv.classList.add('in'));lbvClose.focus({preventScroll:true});
+}
+function closeViewer(silent){
+  if(!lbv.classList.contains('open'))return;
+  lbv.classList.remove('in','open');
+  if(!silent&&fan&&fan.cards[fan.active])fan.cards[fan.active].el.focus({preventScroll:true});
+}
+function vStep(d){if(!fan||fan.n<2)return;vIdx=(vIdx+d+fan.n)%fan.n;fanSet(vIdx);vShow(d);}
+lbvClose.addEventListener('click',()=>closeViewer());
+lbvPrev.addEventListener('click',()=>vStep(-1));
+lbvNext.addEventListener('click',()=>vStep(1));
+lbv.addEventListener('pointerdown',e=>{vsx=e.clientX;vsy=e.clientY;vSwiped=false;});
+lbv.addEventListener('pointerup',e=>{
+  if(e.pointerType==='mouse')return;
+  const dx=e.clientX-vsx,dy=e.clientY-vsy;
+  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2){vSwiped=true;vStep(dx<0?1:-1);}
+});
+lbv.addEventListener('click',e=>{if(vSwiped){vSwiped=false;return;}if(e.target===lbv)closeViewer();});
+/* ---- Project modal ---- */
 function openLB(p){
+  fanDestroy();closeViewer(true);
+  const imgs=(p.imgs||[]).filter(Boolean),multi=imgs.length>1;
+  const hint=multi?(CAN_HOVER?FAN_TXT.hover:FAN_TXT.touch):(CAN_HOVER?FAN_TXT.one:FAN_TXT.oneT);
   lbCard.innerHTML=`<button class="lb-close" onclick="closeLB()">${CLOSE_LABEL}</button>
     <h3>${esc(T(p,'title'))}</h3><div class="sub">${esc(subOf(p))}</div><p>${esc(T(p,'desc'))}</p>
     <div class="lb-facts">${factsOf(p).map(f=>`<span class="tag">${esc(f)}</span>`).join('')}</div>
-    <div class="lb-imgs">${(p.imgs||[]).map(im=>`<img loading="lazy" src="${esc(im)}" alt="${esc(T(p,'title'))}">`).join('')}</div>`;
+    ${imgs.length?`<div class="fan"><div class="fan-stage" id="fanStage"></div>
+      <div class="fan-nav"${multi?'':' hidden'}><button type="button" class="fan-btn" id="fanPrev" aria-label="${FAN_TXT.prev}">${CHEV_L}</button><span class="fan-count" id="fanCount" aria-live="polite"></span><button type="button" class="fan-btn" id="fanNext" aria-label="${FAN_TXT.next}">${CHEV_R}</button></div>
+      <div class="fan-hint">${hint}</div></div>`:''}`;
   lb.classList.add('open');document.body.style.overflow='hidden';lbCard.scrollTop=0;
+  if(imgs.length)fanInit(imgs,T(p,'title'));
 }
-function closeLB(){lb.classList.remove('open');document.body.style.overflow='';}
+function closeLB(){closeViewer(true);fanDestroy();lb.classList.remove('open');document.body.style.overflow='';}
 lb.addEventListener('click',e=>{if(e.target===lb)closeLB();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLB();closeCv();}});
+let fanRz=0;
+window.addEventListener('resize',()=>{clearTimeout(fanRz);fanRz=setTimeout(()=>{if(fan&&lb.classList.contains('open')){fanLayout();fanTargets(SP_FOCUS);}},90);});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(lbv.classList.contains('open'))closeViewer();else{closeLB();closeCv();}return;}
+  if(!fan||!lb.classList.contains('open'))return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const d=e.key==='ArrowRight'?1:-1;if(lbv.classList.contains('open'))vStep(d);else fanStep(d);}
+});
 const MEDAL='<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-1.2 6.2a5 5 0 0 1-7.6 0L7 3Z"/><path d="M5 3h2M17 3h2"/><circle cx="12" cy="15" r="5"/><path d="M12 13.4v2l1.4.8"/></svg>';
 const ICON_MOON='<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>';
 const ICON_SUN='<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
