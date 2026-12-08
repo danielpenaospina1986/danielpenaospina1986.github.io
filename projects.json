@@ -151,6 +151,37 @@
       ]
     },
     {
+      "id": "maceo",
+      "hier": 2,
+      "use": "residential",
+      "title": "Cabaña Maceo",
+      "title_es": "Cabaña Maceo",
+      "use_label": "Country house",
+      "use_label_es": "Casa campestre",
+      "location": "Maceo, Antioquia",
+      "location_es": "",
+      "badge": "dapo.arq",
+      "badge_es": "",
+      "role": "Schematic design and concept images — dapo.arq",
+      "role_es": "Anteproyecto e imágenes de concepto — dapo.arq",
+      "duration": "",
+      "duration_es": "",
+      "tools": "Hand sketch · AI-assisted visualization",
+      "tools_es": "Boceto a mano · visualización asistida por IA",
+      "team": "Daniel Peña Ospina (dapo.arq)",
+      "desc": "Country house on the highest point of a rural lot in Maceo, Antioquia, for a family who wanted Antioquian colonial architecture that feels like a newly opened boutique hotel rather than an old farmhouse. A single 28 m bar holds three bedrooms and an open living room and kitchen, with a 3 m covered corridor running the full length of the north façade, facing the valley, and turning the corner to the east in front of the main bedroom. White hand-textured render, clay-look roof tiles, sky-blue carpentry on a 40 × 40 cm grid and a light-wood structure with knee braces and railings reinterpret the corridor of the Antioquian farmhouse. About 150 m² under roof plus 100 m² of deck, planned for dry, prefabricated construction that still reads as a permanent house.",
+      "desc_es": "Casa campestre en el punto más alto de un lote rural en Maceo, Antioquia, para una familia que quería arquitectura colonial antioqueña con la calma de un hotel boutique recién abierto, no la de una finca vieja. Una sola barra de 28 m reúne tres habitaciones y la sala y la cocina abiertas, con un corredor cubierto de 3 m que recorre toda la fachada norte, de cara al valle, y dobla hacia el oriente frente a la habitación principal. Revoque blanco guanteado, teja termoacústica tipo barro, carpintería celeste en cuadrícula de 40 × 40 cm y una estructura de madera clara con pie de amigos y chambrana reinterpretan el corredor de la casa campesina antioqueña. Unos 150 m² cubiertos más 100 m² de deck, pensada para construirse en seco sin perder la presencia de una casa de siempre.",
+      "cover": "maceo_1.jpg",
+      "imgs": [
+        "maceo_1.jpg",
+        "maceo_2.jpg",
+        "maceo_3.jpg",
+        "maceo_4.jpg",
+        "maceo_plan.jpg",
+        "maceo_section.jpg"
+      ]
+    },
+    {
       "id": "arkadia",
       "hier": 2,
       "use": "commercial",
