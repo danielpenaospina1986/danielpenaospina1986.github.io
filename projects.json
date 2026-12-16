@@ -151,6 +151,37 @@
       ]
     },
     {
+      "id": "sierra",
+      "hier": 2,
+      "use": "residential",
+      "title": "Casa Sierra",
+      "title_es": "Casa Sierra",
+      "use_label": "Country house",
+      "use_label_es": "Casa campestre",
+      "location": "Maceo, Antioquia",
+      "location_es": "",
+      "badge": "dapo.arq",
+      "badge_es": "",
+      "role": "Schematic design and concept images — dapo.arq",
+      "role_es": "Anteproyecto e imágenes de concepto — dapo.arq",
+      "duration": "",
+      "duration_es": "",
+      "tools": "SketchUp · AI-assisted visualization",
+      "tools_es": "SketchUp · visualización asistida por IA",
+      "team": "Daniel Peña Ospina (dapo.arq)",
+      "desc": "Contemporary country house on the crest of a hill in Maceo, Antioquia, on the lot next to Cabaña Maceo. Two black standing-seam metal volumes, turned 60° to each other, follow the hilltop: a gabled bedroom wing and a living hall whose roof rises from 2.30 m at the entrance to 4.12 m over the living room, with glazing that grows toward the view. Between them, a glass hall wraps a triangular interior garden and opens to a deck with a hot tub and a catamaran net flying over the slope. A steel and oak stair climbs from the deck to a roof terrace over the hall, with 360° views of the mountains. Inside, everything is warm wood. About 110 m² under roof, with an alternative that adds a semi-buried room under the main bedroom. The images were built on views of the architect's own SketchUp model.",
+      "desc_es": "Casa campestre contemporánea en la cima de una loma en Maceo, Antioquia, en el lote vecino a la Cabaña Maceo. Dos volúmenes en lámina metálica negra, girados 60° entre sí, siguen la cima: una barra de habitaciones a dos aguas y un salón cuya cubierta sube de 2,30 m en el acceso a 4,12 m sobre la sala, con un ventanal que crece hacia el paisaje. Entre los dos, un hall vidriado envuelve un jardín interior triangular y se abre a un deck con jacuzzi y a una malla catamarán que vuela sobre la pendiente. Desde el deck, una escalera de acero y roble sube a una terraza mirador sobre el hall, con las montañas en 360°. Por dentro, todo es madera cálida. Unos 110 m² cubiertos, con una alternativa que suma una habitación semienterrada bajo la principal. Las imágenes parten de vistas del modelo en SketchUp del arquitecto.",
+      "cover": "sierra_1.jpg",
+      "imgs": [
+        "sierra_1.jpg",
+        "sierra_2.jpg",
+        "sierra_3.jpg",
+        "sierra_4.jpg",
+        "sierra_5.jpg",
+        "sierra_plan.jpg"
+      ]
+    },
+    {
       "id": "maceo",
       "hier": 2,
       "use": "residential",
